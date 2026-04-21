@@ -6,6 +6,14 @@ class Tree
     @root = build_tree(array)
   end
 
+  def pretty_print(node = @root, prefix = '', is_left: true)
+    return unless node
+
+    pretty_print(node.right, "#{prefix}#{is_left ? '│   ' : '    '}", is_left: false)
+    puts "#{prefix}#{is_left ? '└── ' : '┌── '}#{node.data}"
+    pretty_print(node.left, "#{prefix}#{is_left ? '    ' : '│   '}", is_left: true)
+  end
+
   private
 
   # Takes an array of numerics and creates a balanced binary tree
