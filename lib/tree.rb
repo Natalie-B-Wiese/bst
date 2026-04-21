@@ -33,18 +33,8 @@ class Tree
   end
 
   # inserts a value into the tree if that value doesn't exist
-  def insert(value, current_root = @root)
-    return nil if include?(value)
-
-    # if tree is empty, then return a new node
-    return Node.new(value) if current_root.nil?
-
-    # otherwise, recur down the tree
-    if value < current_root.data
-      @root.left = insert(value, current_root.left)
-    else
-      @root.right = insert(value, current_root.right)
-    end
+  def insert(value)
+    try_insert(value)
   end
 
   private
@@ -66,5 +56,25 @@ class Tree
     current_root.right = build_tree(arr, mid + 1, end_index)
 
     current_root
+  end
+
+  # will insert the value only if the value isn't already included
+  def try_insert(value)
+    return false if include?(value)
+
+    force_insert(value, @root)
+  end
+
+  # forcefully inserts the value regardless of it is already in the tree
+  def force_insert(value, current_root)
+    # if tree is empty, then return a new node
+    return Node.new(value) if current_root.nil?
+
+    # otherwise, recur down the tree
+    if value < current_root.data
+      @root.left = force_insert(value, current_root.left)
+    else
+      @root.right = force_insert(value, current_root.right)
+    end
   end
 end
