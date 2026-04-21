@@ -20,12 +20,12 @@ class Tree
     current_node = @root
 
     until current_node.nil?
-      if current_node.value == value
+      if current_node.data == value
         return true
-      elsif value < current_node.value
-        current_node = current_node.left_node
+      elsif value < current_node.data
+        current_node = current_node.left
       else
-        current_node = current_node.right_node
+        current_node = current_node.right
       end
     end
 
@@ -37,7 +37,37 @@ class Tree
     try_insert(value)
   end
 
+  def delete(value, current_root = @root)
+    return current_root if current_root.nil?
+
+    if current_root.data > value
+      current_root.left = delete(value, current_root.left)
+    elsif root.data < value
+      current_root.right = delete(value, current_root.right)
+
+    else
+      # delete the node
+
+      # Node with 0 or 1 children
+      return current_root.right if current_root.left.nil?
+      return current_root.left if current_root.right.nil?
+
+      # Node with 2 children
+      succ = successor(current_root)
+      current_root.data = succ.data
+      current_root.right = delete(succ.data, current_root.right)
+    end
+    current_root
+  end
+
   private
+
+  # get inorder successor (smallest in right subtree)
+  def successor(node)
+    node = node.right
+    node = node.left until node.nil? || node.left.nil?
+    node
+  end
 
   # Takes an array of numerics and creates a balanced binary tree
   # return the level-0 root node.
