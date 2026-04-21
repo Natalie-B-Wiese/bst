@@ -14,6 +14,24 @@ class Tree
     pretty_print(node.left, "#{prefix}#{is_left ? '    ' : '│   '}", is_left: true)
   end
 
+  # Write an #include?(value) method that accepts a value and returns true if the given value is in the tree.
+  # If the value isn’t in the tree, it should return false.
+  def include?(value)
+    current_node = @root
+
+    until current_node.nil?
+      if current_node.value == value
+        return true
+      elsif value < current_node.value
+        current_node = current_node.left_node
+      else
+        current_node = current_node.right_node
+      end
+    end
+
+    false
+  end
+
   private
 
   # Takes an array of numerics and creates a balanced binary tree
