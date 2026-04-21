@@ -32,6 +32,21 @@ class Tree
     false
   end
 
+  # inserts a value into the tree if that value doesn't exist
+  def insert(value, current_root = @root)
+    return nil if include?(value)
+
+    # if tree is empty, then return a new node
+    return Node.new(value) if current_root.nil?
+
+    # otherwise, recur down the tree
+    if value < current_root.data
+      @root.left = insert(value, current_root.left)
+    else
+      @root.right = insert(value, current_root.right)
+    end
+  end
+
   private
 
   # Takes an array of numerics and creates a balanced binary tree
