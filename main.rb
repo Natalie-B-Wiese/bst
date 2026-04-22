@@ -69,6 +69,7 @@ puts "Tree includes 500? #{tree.include?(500)}"
 tree.delete(200)
 tree.insert(50)
 tree.rebalance
+puts "Tree includes 200? #{tree.include?(200)}"
 
 tree.pretty_print
 puts "Height from 50: #{tree.height(50)}"
