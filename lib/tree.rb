@@ -74,38 +74,25 @@ class Tree
     self
   end
 
-  def inorder(current_root = @root)
+  def inorder(&block)
     return to_enum(:inorder) unless block_given?
 
-    return if current_root.nil?
+    inorder_recursive(@root, &block)
+    self
+  end
 
-    inorder(current_root.left)
-    yield current_root.value
-    inorder(current_root.right)
+  def preorder(&block)
+    return to_enum(:preorder) unless block_given?
+
+    preorder_recursive(@root, &block)
 
     self
   end
 
-  def preorder(current_root = @root)
-    return to_enum(:inorder) unless block_given?
+  def postorder(&block)
+    return to_enum(:postorder) unless block_given?
 
-    return if current_root.nil?
-
-    yield current_root.value
-    inorder(current_root.left)
-    inorder(current_root.right)
-
-    self
-  end
-
-  def postorder(current_root = @root)
-    return to_enum(:inorder) unless block_given?
-
-    return if current_root.nil?
-
-    inorder(current_root.left)
-    inorder(current_root.right)
-    yield current_root.value
+    postorder_recursive(@root, &block)
 
     self
   end
@@ -252,5 +239,29 @@ class Tree
 
     # Return the (unchanged) node pointer
     current_root
+  end
+
+  def inorder_recursive(current_root, &block)
+    return if current_root.nil?
+
+    inorder_recursive(current_root.left, &block)
+    yield current_root.value
+    inorder_recursive(current_root.right, &block)
+  end
+
+  def preorder_recursive(current_root, &block)
+    return if current_root.nil?
+
+    yield current_root.value
+    preorder_recursive(current_root.left, &block)
+    preorder_recursive(current_root.right, &block)
+  end
+
+  def postorder_recursive(current_root, &block)
+    return if current_root.nil?
+
+    postorder_recursive(current_root.left, &block)
+    postorder_recursive(current_root.right, &block)
+    yield current_root.value
   end
 end
