@@ -57,6 +57,7 @@ tree.pretty_print
 
 # Confirm that the tree is balanced by calling #balanced?
 puts "Tree is balanced?: #{tree.balanced?}"
+print_traversal_orders(tree)
 
 # testing other functions
 puts "Tree includes 120? #{tree.include?(120)}"

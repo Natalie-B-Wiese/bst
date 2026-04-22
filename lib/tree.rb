@@ -245,9 +245,12 @@ class Tree
 
     # otherwise, recur down the tree
     if value < current_root.value
-      @root.left = force_insert(value, current_root.left)
+      current_root.left = force_insert(value, current_root.left)
     else
-      @root.right = force_insert(value, current_root.right)
+      current_root.right = force_insert(value, current_root.right)
     end
+
+    # Return the (unchanged) node pointer
+    current_root
   end
 end
