@@ -141,6 +141,21 @@ class Tree
     nil
   end
 
+  # balanced? method returns true if the tree is balanced, false otherwise
+  # It's balanced if for every node the height difference between its left and right subtrees is no more than 1,
+  # and both the left and right subtrees are also balanced.
+  def balanced?(current_node = @root)
+    left_height = height_from_node(current_node.left)
+    right_height = height_from_node(current_node.right)
+
+    # if height difference is no more than 1, and left and right subtrees are balanced, then it is balanced
+    if ((left_height - right_height).abs <= 1) && balanced?(current_node.left) && balanced?(current_node.right)
+      return true
+    end
+
+    false
+  end
+
   private
 
   def height_from_node(node, current_height = 0)
