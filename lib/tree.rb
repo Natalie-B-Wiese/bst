@@ -156,6 +156,19 @@ class Tree
     false
   end
 
+  # rebalance method rebalances an unbalanced tree.
+  # You’ll want to use a traversal method to provide a new array to the #build_tree method.
+  def rebalance
+    # get all values in the tree
+    values = []
+    level_order do |value|
+      values.push(value)
+    end
+
+    # rebuild the tree
+    @root = build_tree(values)
+  end
+
   private
 
   def height_from_node(node, current_height = 0)
