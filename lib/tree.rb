@@ -113,8 +113,28 @@ class Tree
   # height method accepts a value and returns the height of the node containing that value.
   # Height is defined as the number of edges in the longest path from that node to a leaf node.
   # If the value is not found in the tree, the method should return nil
+  def height(value)
+    current_root = node_with_value(value)
+    nil if current_root.nil?
+
+    height_from_node(current_root)
+  end
 
   private
+
+  def height_from_node(node, current_height = 0)
+    return current_height if node.nil?
+
+    current_height += 1
+    max_left_height = height_from_node(node.left, current_height)
+    max_right_height = height_from_node(node.right, current_height)
+
+    if max_left_height > max_right_height
+      max_left_height
+    else
+      max_right_height
+    end
+  end
 
   # Returns the node object with the specified value
   # If node with that value doesn't exist, it returns nil
