@@ -84,6 +84,42 @@ class Tree
     self
   end
 
+  def inorder(current_root = @root)
+    return to_enum(:inorder) unless block_given?
+
+    return if current_root.nil?
+
+    inorder(current_root.left)
+    yield current_root
+    inorder(current_root.right)
+
+    self
+  end
+
+  def preorder(current_root = @root)
+    return to_enum(:inorder) unless block_given?
+
+    return if current_root.nil?
+
+    yield current_root
+    inorder(current_root.left)
+    inorder(current_root.right)
+
+    self
+  end
+
+  def postorder(current_root = @root)
+    return to_enum(:inorder) unless block_given?
+
+    return if current_root.nil?
+
+    inorder(current_root.left)
+    inorder(current_root.right)
+    yield current_root
+
+    self
+  end
+
   private
 
   # get inorder successor (smallest in right subtree)
