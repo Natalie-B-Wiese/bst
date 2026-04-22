@@ -1,3 +1,5 @@
+require_relative 'node'
+
 class Tree
   # Build a Tree class which accepts an array when initialized.
   # The Tree class should have a root attribute, which uses the return value of #build_tree which you’ll write next.
@@ -10,7 +12,7 @@ class Tree
     return unless node
 
     pretty_print(node.right, "#{prefix}#{is_left ? '│   ' : '    '}", is_left: false)
-    puts "#{prefix}#{is_left ? '└── ' : '┌── '}#{node.data}"
+    puts "#{prefix}#{is_left ? '└── ' : '┌── '}#{node.value}"
     pretty_print(node.left, "#{prefix}#{is_left ? '    ' : '│   '}", is_left: true)
   end
 
@@ -30,9 +32,9 @@ class Tree
   def delete(value, current_root = @root)
     return current_root if current_root.nil?
 
-    if current_root.data > value
+    if current_root.value > value
       current_root.left = delete(value, current_root.left)
-    elsif root.data < value
+    elsif current_root.value < value
       current_root.right = delete(value, current_root.right)
 
     else
@@ -44,8 +46,8 @@ class Tree
 
       # Node with 2 children
       succ = successor(current_root)
-      current_root.data = succ.data
-      current_root.right = delete(succ.data, current_root.right)
+      current_root.value = succ.value
+      current_root.right = delete(succ.value, current_root.right)
     end
     current_root
   end
@@ -129,9 +131,9 @@ class Tree
 
     until current_node.nil?
       current_depth += 1
-      if current_node.data == value
+      if current_node.value == value
         return depth
-      elsif value < current_node.data
+      elsif value < current_node.value
         current_node = current_node.left
       else
         current_node = current_node.right
@@ -145,6 +147,8 @@ class Tree
   # It's balanced if for every node the height difference between its left and right subtrees is no more than 1,
   # and both the left and right subtrees are also balanced.
   def balanced?(current_node = @root)
+    return true if current_node.nil?
+
     left_height = height_from_node(current_node.left)
     right_height = height_from_node(current_node.right)
 
@@ -191,9 +195,9 @@ class Tree
     current_node = @root
 
     until current_node.nil?
-      if current_node.data == value
+      if current_node.value == value
         return current_node
-      elsif value < current_node.data
+      elsif value < current_node.value
         current_node = current_node.left
       else
         current_node = current_node.right
@@ -212,19 +216,19 @@ class Tree
 
   # Takes an array of numerics and creates a balanced binary tree
   # return the level-0 root node.
-  def build_tree(arr, start_index = 0, end_index = arr.length - 1)
+  def build_tree(arr)
     # remove dulicates and sort the array
     arr = arr.uniq.sort
 
-    return nil if start_index > end_index
+    return nil if arr.empty?
 
-    mid = start_index + (end_index - start_index) / 2
+    mid = arr.length / 2
 
     current_root = Node.new(arr[mid])
 
     # Divide from middle element
-    current_root.left = build_tree(arr, start_index, mid - 1)
-    current_root.right = build_tree(arr, mid + 1, end_index)
+    current_root.left = build_tree(arr[0...mid])
+    current_root.right = build_tree(arr[mid + 1..])
 
     current_root
   end
@@ -242,7 +246,7 @@ class Tree
     return Node.new(value) if current_root.nil?
 
     # otherwise, recur down the tree
-    if value < current_root.data
+    if value < current_root.value
       @root.left = force_insert(value, current_root.left)
     else
       @root.right = force_insert(value, current_root.right)

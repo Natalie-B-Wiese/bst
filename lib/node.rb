@@ -1,10 +1,10 @@
 class Node
-  attr_reader :data
-  attr_accessor :left_node, :right_node
+  attr_reader :value
+  attr_accessor :left, :right
 
   # It should have an attribute for the data it stores as well as its left and right children.
-  def initialize(data, left_node = nil, right_node = nil)
-    @data = data
+  def initialize(value, left_node = nil, right_node = nil)
+    @value = value
     @left = left_node
     @right = right_node
   end
