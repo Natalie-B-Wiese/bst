@@ -115,9 +115,30 @@ class Tree
   # If the value is not found in the tree, the method should return nil
   def height(value)
     current_root = node_with_value(value)
-    nil if current_root.nil?
+    return nil if current_root.nil?
 
     height_from_node(current_root)
+  end
+
+  # depth method that accepts a value and returns the depth of the node containing that value.
+  # Depth is defined as the number of edges in the path from that node to the tree’s root node.
+  # If the value is not found in the tree, the method should return nil
+  def depth(value)
+    current_node = @root
+    current_depth = 0
+
+    until current_node.nil?
+      current_depth += 1
+      if current_node.data == value
+        return depth
+      elsif value < current_node.data
+        current_node = current_node.left
+      else
+        current_node = current_node.right
+      end
+    end
+
+    nil
   end
 
   private
