@@ -60,6 +60,30 @@ class Tree
     current_root
   end
 
+  # Accepts a block and traverse the tree in breadth-first level order.
+  # Yield each value to the provided block.
+  # With a block, it should return self.
+  # If a block isn’t given, the method should return an Enumerator
+  def level_order
+    return to_enum(:level_order) unless block_given?
+
+    current_root = @root
+
+    queue = []
+    queue.push(current_root)
+
+    until queue.empty?
+      # queue.shift
+      queue.push(current_root.left) if current_root.left
+
+      queue.push(current_root.right) if current_root.right
+
+      current_root = queue.shift
+      yield current_root
+    end
+    self
+  end
+
   private
 
   # get inorder successor (smallest in right subtree)
