@@ -79,7 +79,7 @@ class Tree
       queue.push(current_root.right) if current_root.right
 
       current_root = queue.shift
-      yield current_root
+      yield current_root.value
     end
     self
   end
@@ -90,7 +90,7 @@ class Tree
     return if current_root.nil?
 
     inorder(current_root.left)
-    yield current_root
+    yield current_root.value
     inorder(current_root.right)
 
     self
@@ -101,7 +101,7 @@ class Tree
 
     return if current_root.nil?
 
-    yield current_root
+    yield current_root.value
     inorder(current_root.left)
     inorder(current_root.right)
 
@@ -115,7 +115,7 @@ class Tree
 
     inorder(current_root.left)
     inorder(current_root.right)
-    yield current_root
+    yield current_root.value
 
     self
   end
