@@ -72,7 +72,7 @@ tree.rebalance
 
 tree.pretty_print
 puts "Height from 50: #{tree.height(50)}"
-puts "Depth from 50: #{tree.height(50)}"
+puts "Depth from 50: #{tree.depth(50)}"
 
 puts "Height from 120: #{tree.height(120)}"
-puts "Depth from 120: #{tree.height(120)}"
+puts "Depth from 120: #{tree.depth(120)}"

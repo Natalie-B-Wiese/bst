@@ -115,14 +115,15 @@ class Tree
     current_depth = 0
 
     until current_node.nil?
-      current_depth += 1
       if current_node.value == value
-        return depth
+        return current_depth
       elsif value < current_node.value
         current_node = current_node.left
       else
         current_node = current_node.right
       end
+
+      current_depth += 1
     end
 
     nil
@@ -160,7 +161,7 @@ class Tree
 
   private
 
-  def height_from_node(node, current_height = 0)
+  def height_from_node(node, current_height = -1)
     return current_height if node.nil?
 
     current_height += 1
