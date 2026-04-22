@@ -17,17 +17,7 @@ class Tree
   # Write an #include?(value) method that accepts a value and returns true if the given value is in the tree.
   # If the value isn’t in the tree, it should return false.
   def include?(value)
-    current_node = @root
-
-    until current_node.nil?
-      if current_node.data == value
-        return true
-      elsif value < current_node.data
-        current_node = current_node.left
-      else
-        current_node = current_node.right
-      end
-    end
+    return true unless node_with_value(value).nil?
 
     false
   end
@@ -120,7 +110,29 @@ class Tree
     self
   end
 
+  # height method accepts a value and returns the height of the node containing that value.
+  # Height is defined as the number of edges in the longest path from that node to a leaf node.
+  # If the value is not found in the tree, the method should return nil
+
   private
+
+  # Returns the node object with the specified value
+  # If node with that value doesn't exist, it returns nil
+  def node_with_value(value)
+    current_node = @root
+
+    until current_node.nil?
+      if current_node.data == value
+        return current_node
+      elsif value < current_node.data
+        current_node = current_node.left
+      else
+        current_node = current_node.right
+      end
+    end
+
+    nil
+  end
 
   # get inorder successor (smallest in right subtree)
   def successor(node)
